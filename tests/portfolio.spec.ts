@@ -15,7 +15,7 @@ test('traduz a página e mantém a preferência após recarregar', async ({ page
 test('expõe o apoio externo em PT e EN', async ({ page }) => {
   const destination = 'https://buymeacoffee.com/barretomendes'
   const expectSupportLinks = async (name: string) => {
-    const links = page.getByRole('link', { name, exact: true })
+    const links = page.getByRole('link', { name: new RegExp(`^${name}`) })
     await expect(links).toHaveCount(2)
     for (let index = 0; index < 2; index += 1) {
       await expect(links.nth(index)).toHaveAttribute('href', destination)

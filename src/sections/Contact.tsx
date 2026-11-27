@@ -49,7 +49,7 @@ export function Contact() {
             <Download size={20} aria-hidden="true" />
             <span><strong>{text.cv}</strong><small translate="no">PDF</small></span>
           </a>
-          <a href={portfolio.support.href} className="action action--outline contact-link" target="_blank" rel="noopener noreferrer" aria-label={t.supportWork}>
+          <a href={portfolio.support.href} className="action action--outline contact-link" target="_blank" rel="noopener noreferrer">
             <Coffee size={20} aria-hidden="true" />
             <span><strong>{t.supportWork}</strong><small translate="no">Buy Me a Coffee</small></span>
             <ArrowUpRight size={16} aria-hidden="true" />
