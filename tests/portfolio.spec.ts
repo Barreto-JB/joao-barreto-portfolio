@@ -12,6 +12,25 @@ test('traduz a página e mantém a preferência após recarregar', async ({ page
   await expect(page.getByRole('heading', { name: 'What I build' })).toBeVisible()
 })
 
+test('expõe o apoio externo em PT e EN', async ({ page }) => {
+  const destination = 'https://buymeacoffee.com/barretomendes'
+  const expectSupportLinks = async (name: string) => {
+    const links = page.getByRole('link', { name, exact: true })
+    await expect(links).toHaveCount(2)
+    for (let index = 0; index < 2; index += 1) {
+      await expect(links.nth(index)).toHaveAttribute('href', destination)
+      await expect(links.nth(index)).toHaveAttribute('target', '_blank')
+      await expect(links.nth(index)).toHaveAttribute('rel', /\bnoopener\b/)
+      await expect(links.nth(index)).toHaveAttribute('rel', /\bnoreferrer\b/)
+    }
+  }
+
+  await page.goto('/')
+  await expectSupportLinks('Apoiar o meu trabalho')
+  await page.getByRole('button', { name: /English/ }).click()
+  await expectSupportLinks('Support my work')
+})
+
 test('abre detalhes por teclado e restaura o projeto por ligação direta', async ({ page }) => {
   await page.goto('/#construo')
   const project = page.getByRole('article', { name: 'Escala Inteligente' })
