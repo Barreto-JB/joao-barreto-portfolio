@@ -22,6 +22,7 @@ export const portfolio = {
   timezone: 'Europe/Lisbon',
   coordinates: '39° N / 8° W',
   avatar: { src: 'jb-avatar.png', alt: l('Ilustração JB com chapéu turquesa e caneca de café', 'JB illustration with a turquoise hat and coffee mug') } as null | { src: string; alt: Localized },
+  support: { href: 'https://buymeacoffee.com/barretomendes' },
   socials: [] as PublicLink[],
   projects,
   additionalProjects: [{
