@@ -9,13 +9,13 @@ Dar aos visitantes uma forma clara de apoiar o trabalho de João sem quebrar a i
 - Adicionar um CTA bilingue no grupo de ações do hero, logo no início.
 - Repetir a ação no painel de contacto, no fim da página.
 - Apontar ambos para `https://buymeacoffee.com/barretomendes`, abrindo numa nova aba com `noopener noreferrer`.
-- Usar os componentes, tipografia, espaçamento, turquesa e estados de interação já existentes no projeto; um ícone de café identifica a finalidade sem introduzir o amarelo oficial como nova cor dominante.
+- Usar os componentes, tipografia e espaçamento já existentes, mas destacar ambos os CTAs com o amarelo oficial `#FFDD00`, texto escuro e o ícone de café. O amarelo fica restrito às ações de apoio.
 - Preservar responsividade, foco visível, navegação por teclado e suporte a movimento reduzido.
 
 ## Abordagens consideradas
 
-1. **Integração visual nativa — escolhida.** Dois CTAs coerentes com o sistema visual atual. Mais elegante e menos promocional.
-2. **Marca oficial amarela.** Reconhecimento imediato, mas cria conflito com a paleta e parece um elemento externo.
+1. **Integração visual nativa.** Foi a primeira versão, mas o contraste relativo com as outras ações tornou o apoio difícil de localizar.
+2. **Marca oficial amarela — escolhida após validação visual.** O preenchimento `#FFDD00` e texto escuro dão reconhecimento e destaque imediato; o uso fica limitado aos dois CTAs para preservar a paleta do portefólio.
 
 ## Fora do escopo
 
