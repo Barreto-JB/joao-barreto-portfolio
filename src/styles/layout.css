@@ -138,6 +138,8 @@
 .action--primary:hover { background: var(--white); }
 .action--outline { color: var(--mint); border-color: var(--interactive-line); background: var(--surface); }
 .action--outline:hover { border-color: var(--mint); background: var(--surface-raised); }
+.action--support { color: var(--coffee-ink); border-color: var(--coffee-yellow); background: var(--coffee-yellow); }
+.action--support:hover { color: var(--coffee-ink); border-color: var(--coffee-yellow-hover); background: var(--coffee-yellow-hover); }
 
 .text-link {
   display: inline-flex;

@@ -14,6 +14,8 @@ test('traduz a página e mantém a preferência após recarregar', async ({ page
 
 test('expõe o apoio externo em PT e EN', async ({ page }) => {
   const destination = 'https://buymeacoffee.com/barretomendes'
+  const yellow = 'rgb(255, 221, 0)'
+  const darkInk = 'rgb(11, 27, 23)'
   const expectSupportLinks = async (name: string) => {
     const links = page.getByRole('link', { name: new RegExp(`^${name}`) })
     await expect(links).toHaveCount(2)
@@ -22,11 +24,14 @@ test('expõe o apoio externo em PT e EN', async ({ page }) => {
       await expect(links.nth(index)).toHaveAttribute('target', '_blank')
       await expect(links.nth(index)).toHaveAttribute('rel', /\bnoopener\b/)
       await expect(links.nth(index)).toHaveAttribute('rel', /\bnoreferrer\b/)
+      await expect.poll(() => links.nth(index).evaluate(element => getComputedStyle(element).backgroundColor)).toBe(yellow)
+      await expect.poll(() => links.nth(index).evaluate(element => getComputedStyle(element).color)).toBe(darkInk)
     }
   }
 
   await page.goto('/')
   await expectSupportLinks('Apoiar o meu trabalho')
+  await expect.poll(() => page.getByRole('link', { name: 'O meu percurso' }).evaluate(element => getComputedStyle(element).backgroundColor)).not.toBe(yellow)
   await page.getByRole('button', { name: /English/ }).click()
   await expectSupportLinks('Support my work')
 })

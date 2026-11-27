@@ -24,8 +24,8 @@ export function StatusIndicator({ children }: { children: ReactNode }) {
 }
 
 type ButtonProps =
-  | ({ href: string; variant?: 'primary' | 'outline' } & ComponentPropsWithoutRef<'a'>)
-  | ({ href?: never; variant?: 'primary' | 'outline' } & ComponentPropsWithoutRef<'button'>)
+  | ({ href: string; variant?: 'primary' | 'outline' | 'support' } & ComponentPropsWithoutRef<'a'>)
+  | ({ href?: never; variant?: 'primary' | 'outline' | 'support' } & ComponentPropsWithoutRef<'button'>)
 
 export function InteractiveButton(props: ButtonProps) {
   const classes = `action action--${props.variant ?? 'outline'}`

@@ -23,6 +23,9 @@
   --white: #FFF4E3;
   --surface: #142C25;
   --amber: #FFAB42;
+  --coffee-yellow: #FFDD00;
+  --coffee-yellow-hover: #FFE44D;
+  --coffee-ink: var(--navy);
   --forest-border: #27574B;
   --surface-raised: var(--deep-teal);
   --dock-bg: color-mix(in srgb, var(--navy), var(--deep-teal) 24%);
