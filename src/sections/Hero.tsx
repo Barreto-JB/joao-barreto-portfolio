@@ -1,4 +1,4 @@
-import { ArrowDown, MapPin, Pause, Play, Terminal } from 'lucide-react'
+import { ArrowDown, Coffee, MapPin, Pause, Play, Terminal } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import monogram from '../assets/monogram.svg?raw'
 import { portfolio } from '../data/portfolio'
@@ -37,6 +37,7 @@ export function Hero() {
             <InteractiveButton href="#construo" variant="primary">{t.viewProjects}<ArrowDown size={17} aria-hidden="true" /></InteractiveButton>
             <InteractiveButton href="#trajetoria">{t.sections.trajetoria.title}</InteractiveButton>
             <InteractiveButton href="#contacto">{t.sections.contacto.title}</InteractiveButton>
+            <InteractiveButton href={portfolio.support.href} target="_blank" rel="noopener noreferrer">{t.supportWork}<Coffee size={17} aria-hidden="true" /></InteractiveButton>
             {portfolio.socials.map(link => <SocialLink link={link} key={link.href} />)}
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Download, Mail } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Coffee, Download, Mail } from 'lucide-react'
 import whatsappLogo from '../assets/technology/whatsapp.svg'
 import { CopyButton } from '../components/CopyButton'
 import { SectionHeading, SocialLink } from '../components/Primitives'
@@ -48,6 +48,11 @@ export function Contact() {
           <a href={publicAsset(contact.cv)} className="action action--outline contact-link" download>
             <Download size={20} aria-hidden="true" />
             <span><strong>{text.cv}</strong><small translate="no">PDF</small></span>
+          </a>
+          <a href={portfolio.support.href} className="action action--outline contact-link" target="_blank" rel="noopener noreferrer" aria-label={t.supportWork}>
+            <Coffee size={20} aria-hidden="true" />
+            <span><strong>{t.supportWork}</strong><small translate="no">Buy Me a Coffee</small></span>
+            <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
         <div className="contact-secondary">
